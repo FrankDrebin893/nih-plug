@@ -153,8 +153,9 @@ pub struct Transport {
 }
 
 impl Transport {
-    /// Initialize the transport struct without any information.
-    pub(crate) fn new(sample_rate: f32) -> Self {
+    /// Initialize the transport struct without any information. Public so a test host can hold a
+    /// `Transport` and set its `tempo` and `playing`.
+    pub fn new(sample_rate: f32) -> Self {
         Self {
             playing: false,
             recording: false,
